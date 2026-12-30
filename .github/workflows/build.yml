@@ -14,9 +14,19 @@ jobs:
           gradle-version: 8.8
       - name: Descomprimir
         run: unzip -o cyberware.zip
+      - name: Arreglar repositorios
+        working-directory: cyberware
+        run: |
+          cat >> build.gradle <<'EOF'
+          repositories {
+              def central = mavenCentral()
+              remove(central)
+              addFirst(central)
+          }
+          EOF
       - name: Compilar
         working-directory: cyberware
-        run: gradle build --stacktrace
+        run: gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: mod-jar
